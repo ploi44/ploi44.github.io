@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김선규 포트폴리오</title>
+<meta name="description" content="언론사 통합 CMS를 처음부터 만들어 8년째 책임지고 있는 시니어 백엔드 개발자 김선규의 포트폴리오">
+<style>@font-face{font-family:'SUIT Variable';font-weight:100 900;font-display:swap;src:url('fonts/SUIT-Variable.woff2') format('woff2-variations'),url('fonts/SUIT-Variable.woff2') format('woff2')}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Hahmlet:wght@200;300;500&display=swap">
+<style>
+:root{--bg:#F3F0F9;--panel:#FFFFFF;--ink:#1B1530;--ink2:#5D5672;--line:#DCD5EA;--vi:#5B34E0;--vi2:#E4DCFB;--f:'SUIT Variable','SUIT',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 var(--f);word-break:keep-all}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--vi);outline-offset:3px}
+.wrap{width:min(90%,1180px);margin:0 auto}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font-size:15px}
+header b{font-weight:800}
+header nav{display:flex;gap:26px;color:var(--ink2)}
+header nav a:hover{color:var(--vi)}
+
+/* 첫 화면 */
+.top{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:end;padding:56px 0 40px}
+.top h1{font-size:clamp(40px,5vw,68px);line-height:1.2;font-weight:800;letter-spacing:-.045em}
+.top .who{font-size:16px;font-weight:600;color:var(--vi);margin-bottom:18px}
+.top p{color:var(--ink2)}
+.cta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.solid{background:var(--vi);color:#fff;box-shadow:none}
+.btn:hover{background:var(--ink);color:#fff;box-shadow:none}
+
+.treebox{background:var(--panel);border-radius:24px;padding:26px 26px 18px;margin-bottom:28px}
+.scroll{overflow-x:auto}
+#tree{display:block;width:100%;min-width:860px;height:auto}
+#tree text{font-family:var(--f)}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--ink2);padding:10px 4px 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--vi);margin-right:6px;vertical-align:-1px}
+.legend i.k{background:var(--ink)}
+.legend i.ring{background:#fff;box-shadow:inset 0 0 0 2.5px var(--vi)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:10px 4px 0}
+.nums b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.nums span{font-size:14.5px;color:var(--ink2)}
+
+/* 본문: 왼쪽 제목 고정 */
+section{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;padding:96px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(26px,2.8vw,36px);line-height:1.35;font-weight:800;letter-spacing:-.035em;position:sticky;top:30px;align-self:start}
+.body p{color:var(--ink2)}
+.body p+p{margin-top:14px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.rules div{background:var(--panel);border-radius:16px;padding:20px 22px}
+.rules h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.rules p{font-size:14.5px;line-height:1.65}
+
+.flow{list-style:none;margin:28px 0 0;padding:0;position:relative}
+.flow::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--vi2)}
+.flow li{position:relative;padding:0 0 18px 36px}
+.flow li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 3px var(--vi)}
+.flow b{font-size:16px}
+.flow small{font-size:13px;color:var(--vi);margin-left:8px;font-weight:600}
+.flow span{display:block;font-size:15px;color:var(--ink2);line-height:1.6}
+
+.fix{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.fix:first-of-type{border-top:0;padding-top:0}
+.fix .n{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--vi)}
+.fix .n small{display:block;font-size:14px;font-weight:500;color:var(--ink2);letter-spacing:0;margin-top:6px;line-height:1.5}
+.fix h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.fix p{color:var(--ink2);font-size:16px}
+.fix p.ok{color:var(--ink);font-weight:600;margin-top:8px}
+
+.body .quote{margin-top:24px;background:var(--vi);color:#fff;border-radius:18px;padding:24px 28px;font-size:17px;font-weight:600}
+
+.promise div{padding:20px 0;border-top:1px solid var(--line)}
+.promise div:first-child{border-top:0;padding-top:0}
+.promise h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.promise p{color:var(--ink2)}
+
+.contact{padding:96px 0 64px;border-top:1px solid var(--line)}
+.contact p{color:var(--ink2)}
+.contact a{display:inline-block;font-size:clamp(34px,5.4vw,68px);font-weight:800;letter-spacing:-.04em;margin-top:6px;color:var(--vi)}
+.contact a:hover{color:var(--ink)}
+.contact small{display:block;color:var(--ink2);margin-top:12px;font-size:14.5px}
+footer{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);padding:0 0 40px}
+
+/* 기술 사례 */
+section h2 small{display:block;font-size:15px;font-weight:600;color:var(--vi);letter-spacing:0;margin-top:10px}
+.tc{border-top:1px solid var(--line)}
+.tc:last-child{border-bottom:1px solid var(--line)}
+.tc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:150px 1fr 24px;gap:20px;align-items:baseline;padding:22px 0}
+.tc summary::-webkit-details-marker{display:none}
+.tc summary::after{content:"+";font-size:22px;font-weight:400;color:var(--vi);line-height:1;justify-self:end}
+.tc[open] summary::after{content:"−"}
+.tc summary:hover .tt{color:var(--vi)}
+.tc .cat{font-size:14px;font-weight:700;color:var(--vi)}
+.tc .cat small{display:block;font-weight:500;color:var(--ink2);font-size:13px}
+.tc .tt{font-size:18.5px;font-weight:800;letter-spacing:-.02em;line-height:1.45}
+.tc-body{padding:0 0 30px 170px}
+.tc .tech{font-size:14px;color:var(--ink2)!important;margin-bottom:14px}
+.mini{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:m}
+.mini li{counter-increment:m;background:var(--vi2);color:var(--ink);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:600}
+.mini li::before{content:counter(m);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--vi);color:#fff;font-size:12px;margin-right:8px}
+.tc dl{margin:0;background:var(--panel);border-radius:16px;padding:6px 22px}
+.tc dl div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.tc dl div:first-child{border-top:0}
+.tc dt{font-size:14px;font-weight:800}
+.tc dd{margin:0;font-size:15.5px;color:var(--ink2);line-height:1.75}
+@media (max-width:900px){
+  .tc summary{grid-template-columns:1fr 24px;gap:4px 12px}
+  .tc .cat{grid-column:1}
+  .tc .tt{grid-column:1}
+  .tc summary::after{grid-column:2;grid-row:1}
+  .tc-body{padding-left:0}
+  .tc dl div{grid-template-columns:1fr;gap:2px}
+}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .top{grid-template-columns:1fr;gap:20px;padding-top:24px}
+  .nums{grid-template-columns:1fr 1fr;gap:18px}
+  section{grid-template-columns:1fr;gap:24px;padding:64px 0}
+  section h2{position:static}
+  .rules{grid-template-columns:1fr}
+  .fix{grid-template-columns:1fr;gap:8px}
+  .treebox{padding:18px 14px 14px}
+}
+
+/* 표·탭·경력·자격 */
+.caption{font-size:15px;color:var(--ink2);padding:4px 4px 0}
+.tbl{width:100%;border-collapse:collapse;margin-top:28px;background:var(--panel);border-radius:16px;overflow:hidden;font-size:15px}
+.tbl caption{text-align:left;font-weight:800;font-size:16px;padding:0 0 10px}
+.tbl th{font-size:13px;font-weight:700;color:var(--ink2);text-align:left;padding:12px 16px;background:#FAF8FD;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.y{font-weight:800;white-space:nowrap}
+.tbl td.r{white-space:nowrap}
+.tbl .pm{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 9px;box-shadow:inset 0 0 0 1.5px var(--vi);color:var(--vi)}
+.tbl .pl{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--vi);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 24px}
+.tabs button{font:700 15px var(--f);padding:10px 16px;border-radius:999px;border:0;background:var(--panel);color:var(--ink2);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.fl h3{font-size:20px;font-weight:800;line-height:1.45}
+.fl .tech{font-size:14px;color:var(--vi)!important;font-weight:600;margin:4px 0 22px}
+.flow2{list-style:none;margin:0;padding:0;position:relative}
+.flow2::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:var(--vi2)}
+.flow2 li{position:relative;padding:0 0 22px 50px}
+.flow2 li .no{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2.5px var(--vi);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--vi)}
+.flow2 li b{font-size:17px}
+.flow2 li small{font-size:13px;font-weight:700;color:var(--vi);margin-left:8px}
+.flow2 li em{font-style:normal;display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.flow2 li span{display:block;font-size:15px;color:var(--ink2);line-height:1.7;margin-top:2px}
+.flow2 li .edge{display:inline-block;font-size:12px;color:var(--ink2);background:var(--bg);border-radius:6px;padding:0 8px;margin-top:8px}
+.fl .note{background:var(--panel);border-radius:16px;padding:20px 24px;margin-top:6px}
+.fl .note b{display:block;font-size:16px;margin-bottom:4px}
+.fl .note p{font-size:15.5px}
+.job{padding:26px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.job time{font-size:14px;font-weight:800;color:var(--vi)}
+.job .org{font-size:14.5px;color:var(--ink2)!important;margin-top:2px}
+.job h3{font-size:20px;font-weight:800;margin:8px 0 8px;line-height:1.45}
+.job ul{margin:10px 0 0;padding:0 0 0 18px;color:var(--ink2);font-size:15.5px;line-height:1.75}
+.job ul li::marker{color:var(--vi)}
+.prev{margin-top:16px}
+.prev summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--vi);list-style:none}
+.prev summary::-webkit-details-marker{display:none}
+.prev summary::before{content:"+ "}
+.prev[open] summary::before{content:"− "}
+.prev .tbl{margin-top:14px}
+.steps3{counter-reset:t}
+.steps3 div{padding:22px 0;border-top:1px solid var(--line)}
+.steps3 div:first-child{border-top:0;padding-top:0}
+.steps3 h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.steps3 h3 span{color:var(--vi);margin-right:10px}
+.steps3 p{font-size:16px}
+.skills{display:grid;grid-template-columns:150px 1fr;gap:10px 20px;font-size:16px}
+.skills dt{font-weight:800}
+.skills dd{margin:0;color:var(--ink2)}
+.edu{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.edu div{background:var(--panel);border-radius:14px;padding:16px 20px;font-size:15px}
+.edu b{display:block;font-size:13px;color:var(--vi)}
+@media (max-width:900px){
+  .tbl{font-size:14px}
+  .tbl th,.tbl td{padding:9px 10px}
+  .skills,.edu{grid-template-columns:1fr}
+}
+
+/* 가운데 정렬판 */
+.top{display:block;text-align:center;padding:84px 0 64px}
+.top h1{font-size:clamp(40px,6.4vw,84px);line-height:1.16;max-width:13em;margin:0 auto}
+.top .who{margin-bottom:22px}
+.top p{max-width:42em;margin:28px auto 0}
+.top .cta{justify-content:center}
+.treebox .legend,.treebox .caption{text-align:center;justify-content:center}
+.nums{text-align:center}
+section{display:block}
+section h2{position:static;text-align:center;max-width:22em;font-size:clamp(28px,3.2vw,42px);margin:0 auto 44px}
+section .body{max-width:860px;margin:0 auto}
+.body>p,.body>p.quote{text-align:center;max-width:40em;margin-left:auto;margin-right:auto}
+.rules div{text-align:center}
+.tabs{justify-content:center}
+.fl>h3,.fl>.tech{text-align:center}
+.promise div,.steps3 div{text-align:center}
+.promise p,.steps3 p{max-width:38em;margin-left:auto;margin-right:auto}
+.skills{max-width:620px;margin:0 auto}
+.contact{text-align:center}
+@media (max-width:900px){.top{padding:40px 0 40px}}
+
+/* 인포그래픽 머리와 범례, 표 가운데 */
+.tb-head{text-align:center;margin:6px 0 18px}
+.tb-head h3{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tb-head p{font-size:14.5px;color:var(--ink2)}
+.legend{align-items:center}
+.legend .dot{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:800;margin-right:6px;vertical-align:-4px}
+.legend .dot.pl{background:var(--vi);color:#fff}
+.legend .dot.pm{background:#fff;color:var(--vi);box-shadow:inset 0 0 0 2.5px var(--vi)}
+.legend .sep{width:1px;height:16px;background:var(--line)}
+.tbl caption{text-align:center}
+.tbl th,.tbl td{text-align:center}
+
+/* 고급 판: 어두운 인포그래픽, 필기체 이름 */
+.sign{font-family:'Mrs Saint Delafield',cursive;font-size:40px;line-height:1;font-weight:400;color:var(--ink);letter-spacing:0;padding:4px 6px 0 0}
+.sign:hover{color:var(--vi)}
+.treebox{background:#1D1638;color:#F4F1FB;border-radius:28px;padding:38px 40px 30px;box-shadow:0 30px 60px -40px rgba(29,22,56,.6)}
+.treebox .tb-head{margin:0 0 26px}
+.treebox .tb-head h3{font-size:24px;font-weight:300;letter-spacing:-.01em;color:#F4F1FB}
+.treebox .tb-head p{color:#9A92B5;font-size:14px;margin-top:4px}
+.tb-foot{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:end;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.treebox .legend{color:#9A92B5;font-size:13px;padding:0;justify-content:flex-start;text-align:left;gap:18px}
+.treebox .legend i{width:10px;height:10px;margin-right:7px;background:#B7A3FF}
+.treebox .legend i.pm{background:transparent;box-shadow:inset 0 0 0 1.6px #B7A3FF}
+.mix .bar{display:flex;gap:3px;height:6px}
+.mix .bar span{border-radius:3px;background:#B7A3FF}
+.mix .bar span:nth-child(2){opacity:.7}.mix .bar span:nth-child(3){opacity:.45}.mix .bar span:nth-child(4){opacity:.25}
+.mix .keys{display:flex;gap:3px;margin-top:8px;font-size:12.5px;color:#9A92B5;white-space:nowrap}
+.mix .keys span{min-width:0}
+.mix .keys b{color:#F4F1FB;font-weight:600;margin-left:2px}
+.treebox .caption{color:#9A92B5;font-size:13px;margin-top:14px;text-align:left;padding:0}
+@media (max-width:900px){.treebox{padding:24px 18px 20px}.tb-foot{grid-template-columns:1fr;gap:18px}.mix .keys{flex-wrap:wrap;gap:4px 12px}.mix .keys span{flex:none!important}}
+.treebox .tb-head h3{font-family:'Hahmlet',serif;font-weight:200;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.25}
+.treebox .tb-head p{margin-top:10px}
+.skills{grid-template-columns:1fr;gap:2px;text-align:center}
+.skills dd{margin-bottom:16px}
+.edu{max-width:620px;margin-left:auto;margin-right:auto}
+.edu div{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="sign" href="#" aria-label="김선규, 맨 위로">Kim Seon Gyu</a><nav aria-label="메뉴"><a href="#product">제품</a><a href="#arch">아키텍처</a><a href="#career">경력</a><a href="#cases">기술 사례</a><a href="#team">팀 리딩</a><a href="#contact">연락처</a></nav></header>
+
+  <div class="top">
+    <div>
+      <p class="who">김선규 · 시니어 백엔드 개발자 · 팀 리딩</p>
+      <h1>한 제품을 처음부터 만들어<br>8년째 책임지고 있습니다</h1>
+    </div>
+    <div>
+      <p>2018년 첫 편집국에 출시한 통합 CMS를 15개 언론사로 넓혔습니다. 주 개발자로 시작해 PL과 PM을 맡았고, 지금은 7명 규모 팀의 개발 리더로 기사 이관과 발행 자동화를 담당합니다.</p>
+      <div class="cta"><a class="btn solid" href="./Kim_SeonGyu_Portfolio_2026.pdf" target="_blank" rel="noopener">이력서 PDF 받기</a><a class="btn" href="#arch">아키텍처 보기</a></div>
+    </div>
+  </div>
+
+  <div class="treebox">
+    <div class="tb-head"><h3>한 줄기에서 열다섯 갈래로</h3><p>2018년 첫 출시부터 2026년 운영까지 · 버전 4개 · 도입 언론사 15곳</p></div>
+    <div class="scroll"><svg id="tree" viewBox="0 0 1100 600" role="img" aria-label="2018년 최초 버전에서 2019년 신규 버전, 2020년 온라인 전문매체용 버전, 2022년 경량화 버전으로 가지를 치며 15개 언론사가 도입한 과정. PL로 9곳, PM으로 6곳. 2023년부터 서울시스템에서 운영하며 최소 12곳 지원"></svg></div>
+    <div class="tb-foot">
+      <div class="legend"><span><i class="pl"></i>PL로 도입</span><span><i class="pm"></i>PM으로 도입</span><span>점에 마우스를 올리면 매체가 보입니다</span></div>
+      <div class="mix" aria-label="도입 언론사 구성">
+        <div class="bar"><span style="flex:8"></span><span style="flex:3"></span><span style="flex:3"></span><span style="flex:1"></span></div>
+        <div class="keys"><span style="flex:8">지역 일간지 <b>8</b></span><span style="flex:3">경제지 <b>3</b></span><span style="flex:3">온라인 전문매체 <b>3</b></span><span style="flex:1">전국 <b>1</b></span></div>
+      </div>
+    </div>
+    <p class="caption">2018년부터 2022년까지 연도별 신규 도입 현황입니다. PL로 9곳, PM으로 6곳에 도입했습니다. 지역 일간지 8곳, 경제지 3곳, 온라인 전문매체 3곳, 전국 종합일간지 1곳입니다.</p>
+  </div>
+  <div class="nums">
+    <div><b>15곳</b><span>2018–2022년 도입</span></div>
+    <div><b>최소 12곳</b><span>2026년 개발·운영 지원</span></div>
+    <div><b>3초대 → 1초 미만</b><span>운영 환경 목록 조회 비교</span></div>
+    <div><b>16년 8개월</b><span>프리랜서 포함 · 2026.12 기준</span></div>
+  </div>
+  <section id="product" style="margin-top:72px">
+    <h2>한 편집국에서 시작해 15개 언론사로</h2>
+    <div class="body">
+      <p>한국언론진흥재단 통합 CMS 사업에서 주 개발자로 솔루션을 구축해 2018년 첫 언론사에 출시했습니다. 편집국마다 발행 절차가 달랐기 때문에 모든 매체가 함께 쓰는 공통 기능과 매체별로 바꿀 수 있는 설정을 처음부터 나눴습니다.</p>
+      <p>도입 매체가 늘면서 버전도 늘렸습니다. 개발 리더이던 2019년에 신규 버전을 개발했고 2020년에는 온라인 전문매체에 맞춘 버전을 따로 만들었습니다. 프로젝트 관리자를 맡은 2022년에는 기존 버전을 줄인 경량화 버전도 내놓았습니다. PL로 9곳, PM으로 6곳에 도입했습니다.</p>
+      <div class="rules">
+        <div><h3>매체가 선택하는 정책</h3><p>속보를 송고하는 즉시 웹에 공개할지 매체별로 설정하게 했습니다. 편집국마다 다른 승인 절차를 반영했습니다.</p></div>
+        <div><h3>모든 매체가 지키는 규칙</h3><p>이미 웹에 공개한 기사는 예약 시간과 엠바고 시각을 변경할 수 없게 했습니다. 기사 상태에 따라 편집 화면의 입력을 제한했습니다.</p></div>
+        <div><h3>편집자가 확인하는 결과</h3><p>송고·반려·지면 발행·웹 발행 건수를 한 화면에 모았습니다. 대시보드에서 기사를 선택하면 목록과 상세 화면으로 이어지도록 구현했습니다.</p></div>
+      </div>
+      <table class="tbl">
+        <caption>연도별 도입 언론사와 적용 버전</caption>
+        <thead><tr><th>연도</th><th>역할</th><th>도입 언론사</th><th>적용 버전</th></tr></thead>
+        <tbody><tr><td class="y">2018</td><td class="r"><span class="pl">PL</span></td><td>지역 일간지 1곳</td><td>최초 버전 출시</td></tr><tr><td class="y">2019</td><td class="r"><span class="pl">PL</span></td><td>지역 일간지 2곳 · 경제지 1곳</td><td>기존 버전</td></tr><tr><td class="y">2019</td><td class="r"><span class="pl">PL</span></td><td>지역 일간지 2곳</td><td>신규 버전 개발</td></tr><tr><td class="y">2020</td><td class="r"><span class="pl">PL</span></td><td>경제지 1곳 · 전국 종합일간지 1곳</td><td>2019 신규 버전</td></tr><tr><td class="y">2020</td><td class="r"><span class="pl">PL</span></td><td>온라인 전문매체 1곳</td><td>온라인 전문매체용 신규 버전 개발</td></tr><tr><td class="y">2021</td><td class="r"><span class="pm">PM</span></td><td>온라인 전문매체 1곳</td><td>온라인 전문매체용 버전</td></tr><tr><td class="y">2021</td><td class="r"><span class="pm">PM</span></td><td>지역 일간지 3곳</td><td>2019 신규 버전</td></tr><tr><td class="y">2022</td><td class="r"><span class="pm">PM</span></td><td>온라인 전문매체 1곳</td><td>온라인 전문매체용 버전</td></tr><tr><td class="y">2022</td><td class="r"><span class="pm">PM</span></td><td>경제지 1곳</td><td>2019 신규 버전을 경량화한 버전</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="arch">
+    <h2>기사가 편집국에 도착해 발행되기까지</h2>
+    <div class="body">
+      <p style="margin-bottom:22px">운영 중인 CMS의 세 가지 처리 흐름입니다. 흐름을 고르면 단계별 서비스의 역할과 처리 조건을 볼 수 있습니다.</p>
+      <div class="tabs" role="tablist" aria-label="처리 흐름"><button role="tab" aria-selected="true" aria-controls="fl0" id="tb0">기사 이관</button><button role="tab" aria-selected="false" aria-controls="fl1" id="tb1">사진 연결 복구</button><button role="tab" aria-selected="false" aria-controls="fl2" id="tb2">발행·배부</button></div>
+      <div class="fl" role="tabpanel" id="fl0" aria-labelledby="tb0">
+        <h3>사진과 기사를 분리해 CMS에 등록하는 과정</h3><p class="tech">SCD · RCV · CMS / Spring Batch · Kafka · MyBatis</p>
+        <ol class="flow2"><li><span class="no">01</span><b>파일 분류</b><small>SCD</small><em>사진 묶음 우선</em><span>Spring Batch가 이관 디렉터리에서 사진 파일과 나머지 파일을 나눕니다. 처리할 유형을 지정하거나 사진 묶음부터 보냅니다.</span><i class=edge>↓ 이벤트</i></li><li><span class="no">02</span><b>수신 작업 전달</b><small>KAFKA</small><em>파일 단위 이벤트</em><span>스케줄러는 파일 정보를 수신 작업 메시지로 발행합니다. 이 시점에 CMS 등록이 끝난 것은 아닙니다.</span><i class=edge>↓ 수신</i></li><li><span class="no">03</span><b>파일 수신·파싱</b><small>RCV</small><em>작업 이력과 변환</em><span>수신 서비스가 파일 이벤트를 읽고 작업 이력을 등록합니다. 이관 작업에서 본문과 사진 설명 등을 CMS가 읽을 형식으로 변환합니다.</span><i class=edge>↓ 변환 결과</i></li><li><span class="no">04</span><b>이관 전용 토픽</b><small>KAFKA</small><em>일반 수신과 분리</em><span>수신 결과가 이관 데이터이면 전용 토픽으로 전달합니다. 일반 기사 수신과 분리해 CMS의 이관 전용 소비자가 처리합니다.</span><i class=edge>↓ 소비</i></li><li><span class="no">05</span><b>콘텐츠 등록·수정</b><small>CMS</small><em>메타데이터와 본문</em><span>메타데이터와 본문이 있는지 확인한 뒤 기존 콘텐츠 여부에 따라 등록 또는 수정합니다. 사진이 늦게 등록되면 기사에 연결 정보가 비어 있을 수 있습니다.</span><i class=edge>↓ 저장</i></li><li><span class="no">06</span><b>기사·사진 저장</b><small>MYSQL</small><em>참조 정보 확인</em><span>기사와 사진을 별도로 저장합니다. 사진 등록이 끝난 뒤에는 원본 사진 ID를 기준으로 누락된 연결을 보정할 수 있습니다.</span></li></ol>
+        <div class="note"><b>두 번의 메시지 전달</b><p>파일을 수신하는 작업과 파싱한 결과를 CMS에 등록하는 작업을 구분했습니다. 사진을 먼저 보내도 기사 등록이 먼저 끝날 수 있어 별도의 보정 API를 구현했습니다.</p></div>
+      </div>
+      <div class="fl" role="tabpanel" id="fl1" aria-labelledby="tb1" hidden>
+        <h3>본문의 연결을 고치고 편집자의 선택을 보존하는 과정</h3><p class="tech">CMS / 보정 API · MyBatis · MySQL</p>
+        <ol class="flow2"><li><span class="no">01</span><b>일괄 보정 요청</b><small>API</small><em>운영자가 별도 실행</em><span>수신이 끝난 뒤 보정 API를 호출합니다. 본문 참조를 먼저 고치고 보정된 참조를 대표 이미지 후보로 사용합니다.</span><i class=edge>↓ 조회</i></li><li><span class="no">02</span><b>원본 사진 대조</b><small>JOIN</small><em>사진 ID → 미디어 ID</em><span>기사에 기록된 사진 ID로 등록된 사진과 미디어 정보를 찾습니다. 실제 미디어 식별자가 비어 있으면 본문 참조를 바꾸지 않습니다.</span><i class=edge>↓ 비교</i></li><li><span class="no">03</span><b>본문 참조 보정</b><small>UPDATE 01</small><em>누락·불일치만 갱신</em><span>미디어 식별자가 유효하고 기존 참조가 비어 있거나 실제 값과 다를 때만 본문 참조를 바꿉니다.</span><i class=edge>↓ 보정 후</i></li><li><span class="no">04</span><b>대표 이미지 확인</b><small>CHECK</small><em>기존 값이 있는가?</em><span>기사가 이미 대표 이미지를 갖고 있으면 그 값을 보존합니다. 대표 이미지가 없을 때만 유효한 사진 후보를 찾습니다.</span><i class=edge>있음 → 기존 대표 이미지 유지</i> <i class=edge>↓ 없음</i></li><li><span class="no">05</span><b>빈 값만 채우기</b><small>UPDATE 02</small><em>첫 유효 이미지·GIF</em><span>유효한 사진 또는 애니메이션 GIF 중 참조 순번이 가장 빠른 항목을 고릅니다. 후보가 없다면 값을 비워 둡니다.</span><i class=edge>↓ 집계</i></li><li><span class="no">06</span><b>보정 건수 반환</b><small>RESULT</small><em>본문과 대표 이미지</em><span>운영자가 두 종류의 갱신을 구분할 수 있도록 본문 참조와 대표 이미지의 변경 건수를 각각 반환합니다.</span></li></ol>
+        <div class="note"><b>선택한 대표 이미지는 그대로</b><p>본문 첫 사진의 연결이 끊겨도 편집자가 지정한 두 번째 사진은 대표로 유지됩니다. 대표 이미지가 이미 있으면 두 번째 갱신 대상에서 제외됩니다.</p></div>
+      </div>
+      <div class="fl" role="tabpanel" id="fl2" aria-labelledby="tb2" hidden>
+        <h3>CMS의 배부 요청부터 전송 결과 반영까지</h3><p class="tech">CMS · DST / Spring Cloud Stream · TaskScheduler · HTTP</p>
+        <ol class="flow2"><li><span class="no">01</span><b>배부 요청</b><small>CMS</small><em>발행 번호와 대상</em><span>CMS에서 발행 번호와 배부할 콘텐츠 정보를 담은 요청 이벤트를 발행합니다.</span><i class=edge>↓ 이벤트</i></li><li><span class="no">02</span><b>배부 작업 등록</b><small>DST</small><em>요청과 대상 저장</em><span>배부 서비스가 요청 이벤트를 받아 요청 내역을 저장하고 배부 작업과 콘텐츠별 대상을 기록합니다.</span><i class=edge>↓ 등록</i></li><li><span class="no">03</span><b>실행 시점 결정</b><small>SCHEDULER</small><em>즉시 또는 엠바고</em><span>즉시 배부는 바로 실행합니다. 엠바고 조건이 있으면 지정된 시각에 맞춰 실행하고, 두 시각이 설정된 경우에는 각각 작업을 등록할 수 있습니다.</span><i class=edge>↓ HTTP 조회</i></li><li><span class="no">04</span><b>배부 정보 조회</b><small>CMS API</small><em>발행 번호로 조회</em><span>실행 시점에 배부 서비스가 CMS로 발행 번호를 보내 배부 상태와 전송 설정을 조회합니다. 조회 결과가 처리 가능한 상태인지 확인합니다.</span><i class=edge>↓ 응답</i></li><li><span class="no">05</span><b>대상별 전송</b><small>DST</small><em>전송 방식 선택·집계</em><span>처리 가능한 대상에 대해 설정에 맞는 전송 모듈을 선택합니다. 콘텐츠별 성공 건수와 전체 건수를 비교해 작업 상태를 기록합니다.</span><i class=edge>↓ 이벤트</i></li><li><span class="no">06</span><b>결과 반영</b><small>CMS</small><em>작업 결과 이벤트</em><span>배부 서비스가 작업 결과를 이벤트로 발행합니다. CMS는 결과 이벤트를 받아 해당 발행 건에 배부 결과를 기록합니다.</span></li></ol>
+        <div class="note"><b>실행 시점의 설정을 반영</b><p>요청과 결과는 메시지로 전달하고, 실제 배부 시점에는 CMS API로 상태와 설정을 조회합니다. CMS는 결과를 받아 발행 건별로 기록합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="career">
+    <h2>16년 8개월의 개발 경력<small>프리랜서 포함 · 2026.12 기준</small></h2>
+    <div class="body">
+      <div class="job">
+        <time>2009.12 – 2018.02 · 개발자 · PL</time>
+        <h3>ERP에서 인터넷 방송까지</h3>
+        <p>웹 ERP와 웹진 CMS를 개발하고 기상청과 지자체 인터넷 방송 프로젝트를 PL로 이끌었습니다. 이후 영상 재생 환경을 HTML5로 전환하고 언론사 웹 서비스를 개발·운영했습니다.</p>
+        <details class="prev"><summary>이 기간의 회사 11곳 보기</summary>
+          <table class="tbl"><thead><tr><th>기간</th><th>회사 · 소속</th><th>주요 업무</th></tr></thead><tbody><tr><td class="y" style="font-weight:600">2009.12 – 2010.04</td><td>번개정보통신 · 웹 사업팀</td><td>아이피씨방닷컴과 POP TV의 PC방 업주용 페이지 및 웹 ERP 시스템 개발</td></tr><tr><td class="y" style="font-weight:600">2010.07 – 2011.05</td><td>이노소프트기술 · ERP개발팀</td><td>영림원 K-System 기반 ERP 개발 및 유지보수 (EG테크 · 포인트엔지니어링 · DENT · 성일약품)</td></tr><tr><td class="y" style="font-weight:600">2011.06 – 2011.10</td><td>DEBDEV · 개발팀</td><td>DEV Builder CMS 솔루션 및 HODA 쇼핑몰 개발</td></tr><tr><td class="y" style="font-weight:600">2011.11 – 2013.04</td><td>CGX · E-BIZ 팀장</td><td>신한은행 웹진 CMS 모듈 개발(JSP · Oracle) 및 HTML 퍼블리싱. Spring과 iBATIS로 파고다어학원 및 인포피아 웹사이트 개발</td></tr><tr><td class="y" style="font-weight:600">2013.05 – 2013.09</td><td>니드플래닝 · 연구개발팀</td><td>JSP와 PostgreSQL로 인천시청 인터넷방송 개발. PHP와 MySQL로 캠핑장 및 법무사사무소 웹사이트 구축</td></tr><tr><td class="y" style="font-weight:600">2013.11 – 2014.04</td><td>유진코어 · ICT사업본부 팀장</td><td>기상청 WeatherOn과 영등포·양천·종로구청 인터넷방송 개발 PL. WeatherOn YouTube 연동 및 원격교육센터 학습관리시스템(LMS) 맞춤 개발</td></tr><tr><td class="y" style="font-weight:600">2014.06 – 2015.04</td><td>드림미즈 · 개발사업부</td><td>자사 커뮤니티 유지보수 및 석탄공사 CMS 개발. 경기 우리웹진 웹 접근성 개선</td></tr><tr><td class="y" style="font-weight:600">2015.04 – 2016.02</td><td>홈페이지사랑 · 프로그램개발 팀장 (프리랜서 외주 계약)</td><td>구로구청 인터넷방송에 Wowza를 적용해 PC와 모바일 영상 제공. 영등포 소통TV를 Silverlight 없이 재생되도록 HTML5로 전환</td></tr><tr><td class="y" style="font-weight:600">2016.03 – 2016.07</td><td>한국스포츠경제 · 뉴미디어본부</td><td>한국스포츠경제 웹사이트 리뉴얼 프로젝트 웹 개발</td></tr><tr><td class="y" style="font-weight:600">2016.09 – 2017.03</td><td>와이티엔 · 기획사업팀</td><td>YTN 교육할인스토어 유지보수 및 운영 (Java · Spring 3.0 · MyBatis · MySQL). Linux에서 Apache와 Tomcat 관리</td></tr><tr><td class="y" style="font-weight:600">2017.04 – 2018.02</td><td>윈코커뮤니케이션 · 웹 개발팀 대리</td><td>가천대학교 학생생활관 웹사이트와 고객관계관리(CRM) 시스템 구축. 웹 서비스 개발 및 유지보수</td></tr></tbody></table>
+        </details>
+      </div>
+      <div class="job">
+        <time>2018.03 – 2020 · 주 개발자 · PL</time>
+        <p class="org">에이엠아이시스템즈 · 솔루션사업부 책임연구원 · 팀장</p>
+        <h3>첫 버전 출시와 9개 언론사 도입</h3>
+        <p>에이엠아이시스템즈에서 한국언론진흥재단 통합 CMS를 처음부터 개발했습니다. 매체별 요구를 분석하고 공통 기능과 설정을 구분했습니다.</p>
+        <ul><li>CMS 솔루션의 주 개발자로 매체별 요구사항을 정리하고 핵심 기능을 구현해 정식 출시까지 주도</li><li>출시 후 편집국 업무에 맞춰 기능 개선 및 서비스 운영</li></ul>
+      </div>
+      <div class="job">
+        <time>2021 – 2022.12 · PM</time>
+        <p class="org">에이엠아이시스템즈 · 솔루션사업부 책임연구원 · 팀장</p>
+        <h3>팀원 7명 관리와 6개 언론사 추가 도입</h3>
+        <p>고객 요청을 개발 과제로 구체화하고 우선순위를 정해 팀원에게 배분했습니다. 신입 개발자를 직접 선발하고 코드 리뷰에서 설계와 오류 분석 방법을 공유했습니다.</p>
+      </div>
+      <div class="job">
+        <time>2023.01 – 현재 · 팀장 · PL</time>
+        <p class="org">서울시스템 · 기술연구소 선임연구원 · 팀장</p>
+        <h3>서울시스템에서 같은 사업을 이어가다</h3>
+        <p>사업 양수도에 따른 고용승계로 소속이 바뀌었고 팀장 직책을 유지했습니다. 직급 체계가 달라 명칭은 책임연구원에서 선임연구원으로 바뀌었습니다. 7명 규모 팀의 개발 리더로 일하며 2026년에는 최소 12개 언론사의 개발과 운영을 지원했습니다.</p>
+        <ul><li>기사 이관과 발행 자동화 담당</li><li>편집자가 기사를 저장할 때 생기는 지연 개선</li><li>매체별 사진 사용 권한과 기사 배포 방식 설정</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="check">
+    <h2>고친 뒤에는 결과까지 확인합니다</h2>
+    <div class="body">
+      <p style="margin-bottom:30px">지금은 서울시스템에서 같은 제품의 개발과 운영을 맡고 있고 2026년에는 최소 12개 언론사를 지원했습니다.</p>
+      <div class="fix"><div class="n">13건<small>편집국에 도착하지 않은 당일 기사</small></div><div><h3>배포한 뒤에도 일은 남아 있었습니다</h3><p>사진 저장 방식이 바뀌어 일부 기사가 도착하지 않았습니다. 수신 프로그램을 고쳐 배포했지만 누락된 13건은 여전히 편집자 손에 없었습니다.</p><p class="ok">13건을 다시 불러오고 같은 문제가 생길 수 있는 버전을 팀에 알린 뒤에야 마쳤습니다.</p></div></div>
+      <div class="fix"><div class="n">1초 미만<small>3초대였던 기사 목록 열기</small></div><div><h3>동료가 직접 비교할 수 있게</h3><p>조회 시간을 줄인 뒤 원본 쿼리와 수정 쿼리, 측정 결과를 팀에 함께 전달했습니다.</p></div></div>
+      <div class="fix"><div class="n">약 4시간<small>새 기사가 검색되지 않은 시간</small></div><div><h3>복구는 나눠서, 알림은 따로</h3><p>검색 서버 저장 공간이 가득 찼을 때 데이터 종류별로 복구 방법을 나누고 각 작업의 진행 상황과 완료 시점을 따로 알렸습니다.</p></div></div>
+    </div>
+  </section>
+  <section id="cases">
+    <h2>뉴스룸에서 내린 기술적 판단<small>9개 사례 · 서울시스템</small></h2>
+    <div class="body">
+      <details class="tc" open>
+        <summary><span class="cat">성능 개선<small>2025.02</small></span><span class="tt">기사 목록 조회를 3초대에서 1초 미만으로</span></summary>
+        <div class="tc-body">
+          <p class="tech">MySQL · MyBatis</p>
+          <ol class="mini"><li>검색 조건으로 후보 축소</li><li>기사 권한 조건 적용</li><li>운영 환경에서 비교</li></ol>
+          <dl><div><dt>병목</dt><dd>뉴스룸 목록을 열 때 검색 기간과 권한을 함께 판단하는 조건이 많은 행에 적용됐습니다. 편집자의 조회 범위를 유지하면서 조건을 평가할 대상을 줄여야 했습니다.</dd></div><div><dt>쿼리 변경</dt><dd>다른 검색 조건으로 후보를 먼저 좁혔습니다. 기사 유형과 사용자 등급을 OR로 묶던 부분은 MyBatis 동적 SQL로 분리해 기사 목록을 요청할 때만 등급 조건을 추가했습니다.</dd></div><div><dt>검증과 공유</dt><dd>운영 환경 비교 테스트에서 목록 조회 시간이 3초대에서 1초 미만으로 줄었습니다. 팀원이 변경 내용을 직접 비교할 수 있도록 원본 쿼리와 수정 쿼리, 측정 결과를 함께 전달했습니다.</dd></div></dl>
+        </div>
+      </details>
+      <details class="tc">
+        <summary><span class="cat">데이터 이관<small>2025.08 – 2026.11</small></span><span class="tt">사진을 먼저 보내도 등록은 늦게 끝날 수 있습니다</span></summary>
+        <div class="tc-body">
+          <p class="tech">Spring Batch · Kafka · MyBatis</p>
+          <ol class="mini"><li>사진과 기사 파일 분류</li><li>이관 전용 토픽 발행</li><li>등록 후 연결 보정</li></ol>
+          <dl><div><dt>발생 조건</dt><dd>과거 기사를 옮길 때 기사 소비자가 사진 등록보다 먼저 처리를 끝내면 본문 사진과 대표 이미지의 식별자가 비었습니다. 메시지를 보낸 순서만으로 등록 완료 순서를 보장할 수 없었습니다.</dd></div><div><dt>처리 경로</dt><dd>배치에서 사진 파일과 나머지 파일을 구분해 사진 묶음을 먼저 보냈습니다. 수신 모듈과 CMS 소비자 양쪽에 이관 전용 Kafka 토픽을 적용해 일반 기사 수신과 분리했습니다.</dd></div><div><dt>복구 경로</dt><dd>이미 처리한 기사는 별도의 API로 누락된 연결을 일괄 보정하게 했습니다. 운영자는 기사를 하나씩 열지 않고도 본문과 대표 이미지의 보정 건수를 따로 확인할 수 있습니다.</dd></div></dl>
+        </div>
+      </details>
+      <details class="tc">
+        <summary><span class="cat">데이터 보정<small>2026.09</small></span><span class="tt">기존 대표 이미지를 보존하는 복구 규칙</span></summary>
+        <div class="tc-body">
+          <p class="tech">MyBatis · SQL</p>
+          <ol class="mini"><li>원본 사진 대조</li><li>본문 참조 보정</li><li>빈 대표 이미지만 채움</li></ol>
+          <dl><div><dt>본문 사진</dt><dd>원본 사진 ID로 등록된 미디어 정보를 찾습니다. 유효한 식별자가 있고 본문 참조가 비었거나 실제 값과 다를 때만 해당 참조를 갱신합니다.</dd></div><div><dt>대표 이미지</dt><dd>이미 대표 이미지가 지정된 기사는 그대로 둡니다. 비어 있는 기사에 한해 유효한 사진과 애니메이션 GIF 중 참조 순번이 가장 앞선 항목을 선택합니다.</dd></div><div><dt>판단 예시</dt><dd>본문의 첫 사진 연결이 끊겼지만 편집자가 두 번째 사진을 대표로 선택했다면, 본문 연결만 복구합니다. 대표 이미지까지 첫 사진으로 바꾸면 편집자의 선택이 사라지기 때문입니다.</dd></div></dl>
+        </div>
+      </details>
+      <details class="tc">
+        <summary><span class="cat">회귀 테스트<small>2026.11</small></span><span class="tt">같은 사진 설명을 두 번 처리해도 출처는 한 번만</span></summary>
+        <div class="tc-body">
+          <p class="tech">Java · JUnit · XML</p>
+          <ol class="mini"><li>설명과 출처 분리</li><li>같은 입력 재처리</li><li>출처와 표시 설정 검증</li></ol>
+          <dl><div><dt>입력 예시</dt><dd>사진 설명이 “▲ 현장 (사진제공=기관)”이고 기존 출처와 비표시 설정이 있는 경우를 가정했습니다. 설명의 기호를 제거하고 괄호 안의 출처를 분리합니다.</dd></div><div><dt>반복 실행</dt><dd>단위 테스트에서 같은 사진 객체에 정리 로직을 연속 두 번 적용했습니다. 설명은 “현장”으로 남고 기존 출처 뒤에 새 출처가 한 번만 붙으며 비표시 설정도 유지되는지 확인하도록 작성했습니다.</dd></div><div><dt>추가 검증</dt><dd>슬라이드 안의 사진마다 설명과 출처가 올바르게 대응하는지 검사했습니다. 출처에 특수문자 &amp;가 포함된 경우도 XML로 변환하고 다시 읽어 원래 값과 비교했습니다.</dd></div></dl>
+        </div>
+      </details>
+      <details class="tc">
+        <summary><span class="cat">자동 발행<small>2025.03 – 2026.10</small></span><span class="tt">뒤늦게 도착한 이전 판은 건너뜁니다</span></summary>
+        <div class="tc-body">
+          <p class="tech">Java · Spring Boot</p>
+          <ol class="mini"><li>동일 원본 기사 조회</li><li>마지막 발행 판과 비교</li><li>갱신 또는 건너뛰기</li></ol>
+          <dl><div><dt>발행 기준</dt><dd>지면 기사를 웹으로 자동 발행할 때 여러 판이 발행 순서대로 도착하지 않을 수 있습니다. 기존 웹 기사를 원본 식별자로 찾고 마지막 발행 판과 수신 판을 비교했습니다.</dd></div><div><dt>갱신 규칙</dt><dd>같은 판이나 더 높은 판이 들어오면 기존 기사 식별자와 등록 시각을 이어받아 갱신합니다. 더 낮은 판이면 처리하지 않고 두 판의 정보를 로그에 남깁니다.</dd></div><div><dt>판단 예시</dt><dd>웹에 3판이 있는 상태에서 2판이 늦게 도착하면 3판을 유지합니다. 이후 3판의 정정본이나 4판이 들어오면 같은 기사에 반영할 수 있습니다.</dd></div></dl>
+        </div>
+      </details>
+      <details class="tc">
+        <summary><span class="cat">운영 장애<small>2026</small></span><span class="tt">수신 프로그램을 고친 뒤 기사 13건을 다시 불러왔습니다</span></summary>
+        <div class="tc-body">
+          <p class="tech">Object Storage · Apache Solr</p>
+          <ol class="mini"><li>영향 범위 확인</li><li>데이터별 복구</li><li>완료 시점 공유</li></ol>
+          <dl><div><dt>사진 저장 실패</dt><dd>오브젝트 스토리지 도입 후 수신 모듈이 사진을 저장하지 못해 일부 기사가 편집국에 도착하지 않았습니다. 모듈 수정과 테스트, 운영 배포를 마친 뒤 당일 누락된 기사 13건을 다시 수신했습니다.</dd></div><div><dt>다른 매체 점검</dt><dd>같은 문제가 발생할 수 있는 배포 버전을 팀에 알렸습니다. 운영 중인 여러 매체에서 어떤 버전을 우선 확인해야 하는지 판단할 수 있도록 했습니다.</dd></div><div><dt>별도 사례 · 검색</dt><dd>2026년 4월에는 디스크 소진으로 약 4시간 동안 Solr 색인 갱신이 멈췄습니다. 수신 데이터는 변경분만 반영하고 기존 색인에도 문제가 있던 뉴스룸 기사는 전체를 재구축해 각각의 완료 시점을 알렸습니다.</dd></div></dl>
+        </div>
+      </details>
+      <details class="tc">
+        <summary><span class="cat">편집 잠금<small>2024.12</small></span><span class="tt">잠금 해제 범위를 선택한 기사로 좁혔습니다</span></summary>
+        <div class="tc-body">
+          <p class="tech">PHP · Laravel</p>
+          <ol class="mini"><li>기사 코드 목록 수신</li><li>코드별 파일 탐색</li><li>선택 항목 일괄 해제</li></ol>
+          <dl><div><dt>기존 처리</dt><dd>여러 편집자가 같은 기사를 동시에 수정하지 않도록 잠금 파일을 사용했습니다. 기사 한 건의 잠금을 풀 때도 저장소 전체 파일을 나열하고 그중 대상 파일을 찾았습니다.</dd></div><div><dt>변경한 부분</dt><dd>선택한 기사 코드를 순회하며 편집 위치와 기사 코드로 파일명 검색 패턴을 구성했습니다. 전체 목록을 애플리케이션에 불러오는 단계를 제거했습니다.</dd></div><div><dt>편집자 경험</dt><dd>여러 기사를 선택해 한 번에 잠금을 풀 수 있게 했습니다. 서버에서는 기사별로 대상 파일을 찾아 처리하므로 한 번의 사용자 요청과 내부 파일 처리 단위를 구분했습니다.</dd></div></dl>
+        </div>
+      </details>
+      <details class="tc">
+        <summary><span class="cat">AI 연동<small>2025.06 – 2026.03</small></span><span class="tt">외부 AI 초안을 기자의 개인 작업함으로</span></summary>
+        <div class="tc-body">
+          <p class="tech">Java · Spring Boot · REST</p>
+          <ol class="mini"><li>외부 초안 수신</li><li>기자 계정 확인</li><li>개인 작업함 등록</li></ol>
+          <dl><div><dt>초안 등록</dt><dd>외부 서비스가 작성한 기사를 기자의 기존 작업 흐름으로 연결했습니다. 요청의 사용자 식별자로 CMS 계정을 조회하고 해당 사용자 정보로 개인 작업함에 기사를 등록했습니다.</dd></div><div><dt>편집 중 추천</dt><dd>제목·키워드·요약문 추천은 유형별로 호출 설정을 분리했습니다. 각 API의 결과를 편집기에서 사용할 수 있는 형식으로 변환했습니다.</dd></div><div><dt>구현 범위</dt><dd>초안 등록과 추천 호출을 별도 기능으로 구성했습니다. 기자가 개인 작업함에서 초안을 열고 편집 중에 필요한 항목의 추천 결과를 확인할 수 있습니다.</dd></div></dl>
+        </div>
+      </details>
+      <details class="tc">
+        <summary><span class="cat">미디어 처리<small>2024.10 – 2026.07</small></span><span class="tt">워터마크가 없어도 GIF 변환은 계속되도록</span></summary>
+        <div class="tc-body">
+          <p class="tech">Java · FFmpeg · gifsicle</p>
+          <ol class="mini"><li>설정 유효성 확인</li><li>크기 조정과 선택적 합성</li><li>GIF 압축</li></ol>
+          <dl><div><dt>예외 처리</dt><dd>워터마크 설정이 불완전해도 크기 조정은 가능합니다. 설정을 사용할 수 있을 때에만 합성하고 그 외에는 워터마크 없이 변환하도록 처리했습니다.</dd></div><div><dt>출력 형식</dt><dd>FFmpeg로 GIF 크기를 조정한 다음 gifsicle로 압축하는 단계를 추가했습니다. WebP 출력에는 반복 재생 옵션을 적용했습니다.</dd></div><div><dt>파일 자원 관리</dt><dd>별도의 지면 조회·모니터링 기능에서 Files.list로 연 디렉터리 스트림을 점검했습니다. 날짜별 하위 폴더를 순회하는 경로까지 try-with-resources로 감싸 예외가 나도 스트림이 닫히도록 했습니다.</dd></div></dl>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section id="team">
+    <h2>팀원이 스스로 업무를 설계하기까지</h2>
+    <div class="body">
+      <div class="steps3">
+        <div><h3><span>01</span>어려움을 먼저 듣기</h3><p>에이엠아이시스템즈에서 프로젝트 관리자로 팀원 7명을 이끌던 때, 업무 진행에 어려움을 겪던 팀원과 따로 만나 막히는 지점을 들었습니다. 그 뒤 제가 직접 지도를 맡겠다고 회사에 제안했습니다.</p></div>
+        <div><h3><span>02</span>매일 이어지는 피드백</h3><p>퇴근 전 그날 처리한 일과 질문을 받아 다음 날 아침에 답했습니다. 짧은 질문은 메신저로, 업무 흐름을 놓친 경우에는 일대일로 함께 짚었습니다.</p></div>
+        <div><h3><span>03</span>독립적인 설계로 이어진 변화</h3><p>팀원은 전체 업무 흐름을 직접 도식화하고 단위 업무를 분석해 설계할 수 있게 됐습니다. 제가 처음 채용 결정권을 갖고 선발한 신입 개발자도 팀에 자리를 잡았습니다.</p></div>
+      </div>
+      <p class="quote">이 동료와 제가 직접 선발한 신입 개발자는 고용승계 이후에도 지금까지 저와 같은 회사에서 일하고 있습니다.</p>
+    </div>
+  </section>
+
+  <section id="next">
+    <h2>입사 후에도 같은 방식으로 일하겠습니다</h2>
+    <div class="body promise">
+      <div><h3>제품을 고객에 맞춰 넓히겠습니다</h3><p>여러 고객이 함께 쓰는 제품을 고객에 맞춰 넓혀 본 경험을 새 팀에서도 살리겠습니다.</p></div>
+      <div><h3>달라진 업무까지 확인하겠습니다</h3><p>고객이 반복해서 겪는 불편을 찾아 팀과 함께 고치고 실제 업무가 어떻게 달라졌는지까지 확인하겠습니다.</p></div>
+      <div><h3>판단 기준을 나누겠습니다</h3><p>후배와 코드를 검토할 때는 왜 그 방법을 택했는지 먼저 듣고, 제 판단 기준을 나눠 다음에는 스스로 해결책을 고르게 돕겠습니다.</p></div>
+    </div>
+  </section>
+  <section id="skills">
+    <h2>기술과 학력</h2>
+    <div class="body">
+      <dl class="skills">
+        <dt>백엔드</dt><dd>Java · Spring Boot · Spring Batch · PHP · Laravel · MyBatis · MySQL</dd>
+        <dt>데이터 처리·검색</dt><dd>Kafka · Apache Solr</dd>
+        <dt>인증·미디어</dt><dd>Keycloak · FFmpeg · gifsicle</dd>
+      </dl>
+      <div class="edu">
+        <div><b>2017.03</b>학점은행제 컴퓨터공학 학사</div>
+        <div><b>2010.02</b>인덕대학 컴퓨터 소프트웨어 졸업</div>
+        <div><b>2011.09</b>정보처리산업기사</div>
+        <div><b>2002.09</b>워드프로세서 2급</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact"><p>연락은 메일로 받습니다</p><a href="mailto:ploi3@naver.com">ploi3@naver.com</a><small>Java · Spring Boot · Spring Batch · PHP · Laravel · MyBatis · MySQL · Kafka · Solr</small></div>
+  <footer><span>© 2026 김선규</span><a href="#">맨 위로</a></footer>
+</div>
+<script>
+// 버전 나무 인포그래픽(어두운 판): 이력서의 연도별 도입 표 기준
+const S=document.getElementById('tree'),W='#F4F1FB',M='#9A92B5',F='rgba(255,255,255,.07)',L='#B7A3FF',D='#7C5CFF';
+const X=y=>70+(y-2018)*120, END=X(2026.45), TR=262, NEW=184, ONL=338, LITE=112;
+let g='<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7A3FF" stop-opacity=".28"/><stop offset="1" stop-color="#B7A3FF" stop-opacity="0"/></linearGradient></defs>';
+const T=(x,y,t,o={})=>g+=`<text x="${x}" y="${y}" font-size="${o.s||12.5}" font-weight="${o.w||400}" fill="${o.c||M}" text-anchor="${o.a||'start'}" letter-spacing="${o.ls||0}">${t}</text>`;
+// 시기 표시: 가는 괄호선
+[[2018,2021,'에이엠아이시스템즈','주 개발자 · PL'],[2021,2023,'','PM · 팀원 7명'],[2023,2026.45,'서울시스템','팀장 · PL']].forEach(([a,b,c,r])=>{
+  const x0=X(a)+4,x1=X(b)-4;
+  g+=`<path d="M${x0} 40 V34 H${x1} V40" fill="none" stroke="${b>2023?L:'rgba(255,255,255,.35)'}" stroke-width="1"/>`;
+  g+=`<text x="${x0}" y="24" font-size="13" fill="${W}" font-weight="600">${c}<tspan fill="${M}" font-weight="400" dx="${c?8:0}">${r}</tspan></text>`});
+// 격자와 연도
+for(let y=2018;y<=2026;y++){g+=`<line x1="${X(y)}" y1="58" x2="${X(y)}" y2="372" stroke="${F}"/>`;T(X(y),396,y,{a:'middle',s:12.5,c:y==2018||y==2023?W:M,w:y==2018||y==2023?600:400,ls:.5})}
+g+=`<rect x="${X(2023)}" y="58" width="${END-X(2023)+8}" height="314" fill="rgba(183,163,255,.05)"/>`;
+g+=`<line x1="${X(2023)}" y1="58" x2="${X(2023)}" y2="372" stroke="${L}" stroke-opacity=".6" stroke-dasharray="2 4"/>`;
+T(X(2023)+10,76,'2023.01 사업 양수도 · 고용승계',{c:L,s:12});
+// 줄기와 가지
+const curve=(x0,y0,y1)=>`<path d="M${x0} ${y0} C ${x0+44} ${y0}, ${x0+36} ${y1}, ${x0+84} ${y1} H ${END}" fill="none" stroke="${L}" stroke-width="1.6"/>`;
+g+=`<line x1="${X(2018)}" y1="${TR}" x2="${END}" y2="${TR}" stroke="${W}" stroke-width="2.6"/>`;
+g+=curve(X(2019),TR,NEW)+curve(X(2020),TR,ONL)+curve(X(2022),NEW,LITE);
+g+=`<circle cx="${X(2018)}" cy="${TR}" r="4" fill="${W}"/>`;
+const lab=(x,y,t,s,a='start')=>g+=`<text x="${x}" y="${y}" text-anchor="${a}" font-size="14.5" font-weight="600" fill="${W}">${t}<tspan font-size="12" font-weight="400" fill="${M}" dx="7">${s}</tspan></text>`;
+lab(X(2018),TR+32,'최초 버전','2018');
+T(X(2019.25)-6,TR+32,'기존 버전 확대',{s:12});
+lab(X(2019)+90,NEW-18,'신규 버전','2019');
+lab(X(2020)+90,ONL+32,'온라인 전문매체용 버전','2020');
+lab(X(2022)-96,LITE+30,'경량화 버전','2022');
+// 언론사 점
+const K={지:'지역 일간지',경:'경제지',온:'온라인 전문매체',전:'전국 종합일간지'};
+const dots=(yr,y,list,pm)=>[...list].forEach((m,i)=>{const cx=X(yr)+i*15,c=y==TR?W:L;
+  g+=`<circle cx="${cx}" cy="${y}" r="5" fill="${pm?'#1D1638':c}" stroke="${c}" stroke-width="1.6"><title>${Math.floor(yr)} · ${K[m]} · ${pm?'PM':'PL'}</title></circle>`});
+dots(2018.3,TR,'지',0);dots(2019.3,TR,'지지경',0);dots(2019.8,NEW,'지지',0);dots(2020.5,NEW,'경전',0);
+dots(2020.85,ONL,'온',0);dots(2021.3,NEW,'지지지',1);dots(2021.55,ONL,'온',1);dots(2022.5,ONL,'온',1);dots(2022.8,LITE,'경',1);
+// 운영 기간 주요 작업
+const ms=[[2024.79,'2024.10','이미지 변환 예외 처리'],[2024.96,'2024.12','편집 잠금 일괄 해제'],[2025.08,'2025.02','기사 목록 조회 3초대 → 1초 미만'],[2025.58,'2025.08','기사 이관 · 누락 사진 일괄 복구'],[2026.25,'2026.04','검색 색인 4시간 중단 복구']];
+const tx=[800,836,872,944,1012];
+ms.forEach(([yr,d,t],i)=>{const x=X(yr);
+  g+=`<line x1="${tx[i]}" y1="${TR-38}" x2="${x}" y2="${TR-7}" stroke="${M}" stroke-width=".8"/>`;
+  g+=`<rect x="${x-4}" y="${TR-4}" width="8" height="8" transform="rotate(45 ${x} ${TR})" fill="#1D1638" stroke="${W}" stroke-width="1.4"/>`;
+  T(tx[i],TR-44,i+1,{a:'middle',c:W,w:600,s:13})});
+T(END,TR+32,'2026년 최소 12곳 지원',{a:'end',c:L,w:600,s:13});
+// 아래 구분선
+g+=`<line x1="${X(2018)}" y1="428" x2="${END}" y2="428" stroke="rgba(255,255,255,.14)"/>`;
+// 아래 왼쪽: 누적 도입 계단선
+const cum=[[2018,1],[2019,6],[2020,9],[2021,13],[2022,15]],B=574,H=v=>B-v*7.2;
+T(X(2018),458,'누적 도입 언론사',{c:W,w:600,s:13.5});
+let path=`M${X(2018)} ${B}`;cum.forEach(([y,v],i)=>{path+=` V${H(v)} H${i<4?X(y+1):X(2022)+70}`});
+g+=`<path d="${path} V${B} Z" fill="url(#ar)"/><path d="${path.replace(/^M\S+ \S+/,`M${X(2018)} ${H(1)}`)}" fill="none" stroke="${L}" stroke-width="1.6"/>`;
+g+=`<line x1="${X(2018)}" y1="${B}" x2="${X(2022)+70}" y2="${B}" stroke="rgba(255,255,255,.2)"/>`;
+cum.forEach(([y,v])=>{g+=`<circle cx="${X(y)}" cy="${H(v)}" r="3.2" fill="${W}"/>`;
+  g+=`<text x="${X(y)+8}" y="${H(v)-10}" font-size="${y==2022?30:22}" font-weight="300" fill="${W}" letter-spacing="-.5">${v}<tspan font-size="12" fill="${M}" dx="3">곳</tspan></text>`;
+  T(X(y),B+18,y,{a:'middle',s:11.5})});
+// 아래 오른쪽: 번호 설명
+T(X(2023)+12,458,'서울시스템에서 한 주요 작업',{c:W,w:600,s:13.5});
+ms.forEach(([yr,d,t],i)=>{const y=488+i*23,x=X(2023)+12;
+  T(x,y,i+1,{c:W,w:600,s:13});T(x+22,y,d,{c:L,s:12.5});T(x+82,y,t,{c:W,s:13})});
+S.innerHTML=g;
+// 처리 흐름 탭
+const tabs=[...document.querySelectorAll('.tabs button')];
+tabs.forEach((b,i)=>b.addEventListener('click',()=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i==j);document.getElementById('fl'+j).hidden=i!=j})}));
+</script>
+</body>
+</html>
